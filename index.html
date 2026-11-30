@@ -95,6 +95,19 @@
     border-color:var(--line);
   }
 
+  .topbar-right{display:flex; align-items:center; gap:18px;}
+  .icon-btn{
+    width:32px; height:32px;
+    font:13px "IBM Plex Mono", monospace;
+    color:var(--slate);
+    background:none;
+    border:1px solid var(--line);
+    border-radius:8px;
+    cursor:pointer;
+  }
+  .icon-btn:hover, .icon-btn:focus-visible{color:var(--ink);}
+  #menu-toggle{display:none;}
+
   /* ---------- hero ---------- */
   .hero{
     padding:64px 0 56px;
@@ -418,7 +431,19 @@
     .cert-grid{grid-template-columns:1fr;}
     .project-card{grid-template-columns:1fr;}
     .project-meta{text-align:left;}
-    .topbar nav{display:none;}
+    #menu-toggle{display:block;}
+    .topbar .wrap{position:relative;}
+    .topbar nav{
+      display:none;
+      position:absolute; top:44px; right:0; z-index:10;
+      flex-direction:column; gap:14px;
+      padding:16px 20px;
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:12px;
+      box-shadow:var(--shadow);
+    }
+    .topbar nav.open{display:flex;}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -429,7 +454,8 @@
 <div class="topbar">
   <div class="wrap">
     <div class="brandmark">mauricio<strong>medina</strong>.dev</div>
-    <nav>
+    <div class="topbar-right">
+    <nav id="site-nav">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
@@ -437,6 +463,9 @@
       <a href="#projects">Projects</a>
       <a href="#connect">Connect</a>
     </nav>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light/dark mode">◐</button>
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">☰</button>
+    </div>
   </div>
 </div>
 
@@ -782,3 +811,60 @@
     <span>Built for class — F26 420APGAS C2</span>
   </div>
 </footer>
+
+<script>
+  // Dark / light mode: the button switches it and the browser remembers the choice.
+  const root = document.documentElement;
+  const themeButton = document.getElementById("theme-toggle");
+
+  function readSavedTheme() {
+    try {
+      return localStorage.getItem("theme");
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function saveTheme(theme) {
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (error) {
+      // Private mode can block storage; the switch still works for this visit.
+    }
+  }
+
+  const savedTheme = readSavedTheme();
+  if (savedTheme) {
+    root.dataset.theme = savedTheme;
+  }
+
+  themeButton.addEventListener("click", function () {
+    const systemIsDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDark = root.dataset.theme === "dark" || (!root.dataset.theme && systemIsDark);
+    const newTheme = isDark ? "light" : "dark";
+    root.dataset.theme = newTheme;
+    saveTheme(newTheme);
+  });
+
+  // Phone menu: the ☰ button opens and closes the links.
+  const menuButton = document.getElementById("menu-toggle");
+  const nav = document.getElementById("site-nav");
+
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menuButton.setAttribute("aria-expanded", open);
+    menuButton.textContent = open ? "✕" : "☰";
+  }
+
+  menuButton.addEventListener("click", function () {
+    setMenu(!nav.classList.contains("open"));
+  });
+
+  // Close the menu after picking a section.
+  const navLinks = nav.querySelectorAll("a");
+  for (let i = 0; i < navLinks.length; i++) {
+    navLinks[i].addEventListener("click", function () {
+      setMenu(false);
+    });
+  }
+</script>
