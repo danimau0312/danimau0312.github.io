@@ -305,6 +305,10 @@
   .xp-head{display:flex; align-items:center; gap:14px;}
   .xp-logo{flex:none; width:40px; height:40px; border-radius:10px; background:#fff; border:1px solid rgba(0,0,0,.08); object-fit:contain; padding:6px; box-sizing:border-box;}
   .xp-logo.blank{visibility:hidden;}
+  .cert-grid{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; column-gap:40px;}
+  .cert-grid li{padding:14px 0; border-top:1px solid var(--line);}
+  .cert-grid h3{font-family:"Fraunces", Georgia, serif; font-weight:500; font-size:1rem; margin:0 0 3px;}
+  .cert-grid .cert-org{font-family:"IBM Plex Mono", monospace; font-size:12px; color:var(--accent-ink); margin:0;}
   .skill-groups{
     display:grid;
     grid-template-columns:repeat(4, 1fr);
@@ -409,6 +413,7 @@
     .about-grid{grid-template-columns:1fr; gap:16px;}
     .xp-list li{grid-template-columns:1fr; gap:6px;}
     .skill-groups{grid-template-columns:1fr 1fr; gap:24px;}
+    .cert-grid{grid-template-columns:1fr;}
     .project-card{grid-template-columns:1fr;}
     .project-meta{text-align:left;}
     .topbar nav{display:none;}
@@ -573,50 +578,62 @@
           <p class="xp-org">Universidad de Palermo</p>
         </div>
       </li>
+      <li>
+        <div class="xp-when">Feb 2021 — Nov 2021</div>
+        <div class="xp-what">
+          <h3>Technical Diploma, Systems Analyst</h3>
+          <p class="xp-org">Academia Europea de Neurociencias, Economía y Humanidades</p>
+        </div>
+      </li>
+      <li>
+        <div class="xp-when">2020</div>
+        <div class="xp-what">
+          <h3>Systems Analyst</h3>
+          <p class="xp-org">Instituto Superior de Enseñanza</p>
+        </div>
+      </li>
     </ul>
     <p class="eyebrow" style="margin-top:48px">Certificates</p>
-    <ul class="xp-list">
+    <ul class="cert-grid">
       <li>
-        <div class="xp-when">Certificate</div>
-        <div class="xp-what">
-          <h3>Financial Technology (Fintech) Innovations</h3>
-          <p class="xp-org">University of Michigan</p>
-        </div>
+        <h3>Financial Technology (Fintech) Innovations</h3>
+        <p class="cert-org">University of Michigan</p>
       </li>
       <li>
-        <div class="xp-when">Certificate</div>
-        <div class="xp-what">
-          <h3>AI Engineering</h3>
-          <p class="xp-org">Scrimba</p>
-        </div>
+        <h3>AI Engineering</h3>
+        <p class="cert-org">Scrimba</p>
       </li>
       <li>
-        <div class="xp-when">Certificate</div>
-        <div class="xp-what">
-          <h3>Software Engineering Specialization</h3>
-          <p class="xp-org">The Hong Kong University of Science and Technology</p>
-        </div>
+        <h3>Software Engineering Specialization</h3>
+        <p class="cert-org">The Hong Kong University of Science and Technology</p>
       </li>
       <li>
-        <div class="xp-when">Certificate</div>
-        <div class="xp-what">
-          <h3>Software Engineering: Modeling Software Systems using UML</h3>
-          <p class="xp-org">The Hong Kong University of Science and Technology</p>
-        </div>
+        <h3>Software Engineering: Modeling Software Systems using UML</h3>
+        <p class="cert-org">The Hong Kong University of Science and Technology</p>
       </li>
       <li>
-        <div class="xp-when">Oct 2023</div>
-        <div class="xp-what">
-          <h3>Working with Version Control</h3>
-          <p class="xp-org">University of Leeds</p>
-        </div>
+        <h3>Working with Version Control</h3>
+        <p class="cert-org">University of Leeds · Oct 2023</p>
       </li>
       <li>
-        <div class="xp-when">Jul 2023</div>
-        <div class="xp-what">
-          <h3>Cloud Virtualization, Containers and APIs</h3>
-          <p class="xp-org">Duke University</p>
-        </div>
+        <h3>Cloud Virtualization, Containers and APIs</h3>
+        <p class="cert-org">Duke University · Jul 2023</p>
+      </li>
+      <li>
+        <h3>Managing an Agile Team</h3>
+        <p class="cert-org">University of Virginia Darden School of Business · 2022</p>
+      </li>
+      <li>
+        <h3>Fundamentals of Project Planning and Management</h3>
+        <p class="cert-org">University of Virginia Darden School of Business · 2022</p>
+      </li>
+      <li>
+        <h3>Introduction to Software Product Management</h3>
+        <p class="cert-org">University of Alberta · 2022</p>
+      </li>
+      <li>
+        <h3>Developing an Agile Team</h3>
+        <p class="cert-org">University of Colorado · 2022</p>
       </li>
     </ul>
   </div>
