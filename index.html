@@ -302,6 +302,9 @@
   }
 
   /* ---------- skills ---------- */
+  .xp-head{display:flex; align-items:center; gap:14px;}
+  .xp-logo{flex:none; width:40px; height:40px; border-radius:10px; background:#fff; border:1px solid rgba(0,0,0,.08); object-fit:contain; padding:6px; box-sizing:border-box;}
+  .xp-logo.blank{visibility:hidden;}
   .skill-groups{
     display:grid;
     grid-template-columns:repeat(4, 1fr);
@@ -434,7 +437,7 @@
     <div>
       <span class="role"><span class="dot"></span>Senior Quality Engineer · AI Evals &amp; Fintech</span>
       <h1>Mauricio&nbsp;Medina</h1>
-      <p class="lede">Senior Quality Engineer at onPhase, testing AI-powered features with LLM evals and agentic testing over MCP. Before that, 8+ years on payment, fraud and credit systems in fintech. Currently studying Computer Science at LaSalle College.</p>
+      <p class="lede">Senior Quality Engineer at onPhase, bringing 8+ years of testing payment, fraud and credit systems in fintech to AI-powered products, with LLM evals and agentic testing over MCP. Currently studying Computer Science at LaSalle College.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://www.linkedin.com/in/maumedinaa/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn btn-ghost" href="#projects">See projects</a>
@@ -471,40 +474,65 @@
       <li>
         <div class="xp-when">Nov 2026 — Present</div>
         <div class="xp-what">
+          <div class="xp-head">
+            <img class="xp-logo" src="assets/logos/onphase.png" alt="onPhase logo">
+            <div>
           <h3>Senior Quality Engineer, AI-Native Testing &amp; Automation</h3>
           <p class="xp-org">onPhase · Remote</p>
+            </div>
+          </div>
           <p>AI-native testing and automation: LLM evals, and agentic testing with MCP.</p>
         </div>
       </li>
       <li>
         <div class="xp-when">Sep 2024 — Oct 2026</div>
         <div class="xp-what">
+          <div class="xp-head">
+            <img class="xp-logo" src="assets/logos/continental-finance.png" alt="Continental Finance logo">
+            <div>
           <h3>Senior QA Automation Engineer</h3>
           <p class="xp-org">Continental Finance Company · Remote</p>
+            </div>
+          </div>
           <p>End-to-end automation with Playwright/TypeScript, credit score and credit bureau testing, AI evaluation, and CI/CD pipelines with GitHub Actions and Jenkins.</p>
         </div>
       </li>
       <li>
         <div class="xp-when">Feb 2023 — Aug 2024</div>
         <div class="xp-what">
+          <div class="xp-head">
+            <img class="xp-logo" src="assets/logos/vairix.png" alt="VAIRIX logo">
+            <div>
           <h3>Senior QA Engineer, QA Lead</h3>
           <p class="xp-org">VAIRIX Software Development — Openpay México (BBVA) · Remote</p>
+            </div>
+          </div>
           <p>Led QA strategy for a fintech platform serving 10,000+ merchants at 99.9% uptime; team of 3 QA engineers.</p>
         </div>
       </li>
       <li>
         <div class="xp-when">Aug 2019 — Feb 2023</div>
         <div class="xp-what">
+          <div class="xp-head">
+            <img class="xp-logo" src="assets/logos/sofi.png" alt="SoFi (Technisys) logo">
+            <div>
           <h3>Senior QA Engineer, QA Lead</h3>
           <p class="xp-org">Technisys / Galileo Financial Technologies · Buenos Aires, AR</p>
+            </div>
+          </div>
           <p>Automated suites for web and mobile banking apps serving 2M+ users across Latin America.</p>
         </div>
       </li>
       <li>
         <div class="xp-when">Jan 2015 — Feb 2018</div>
         <div class="xp-what">
+          <div class="xp-head">
+            <span class="xp-logo blank" aria-hidden="true"></span>
+            <div>
           <h3>QA Analyst</h3>
           <p class="xp-org">Ibarra Sistemas · Ecuador &nbsp;/&nbsp; Altamira Web · Venezuela</p>
+            </div>
+          </div>
           <p>Fraud prevention, decision engine and core banking back-office testing: API, SQL and regression.</p>
         </div>
       </li>
