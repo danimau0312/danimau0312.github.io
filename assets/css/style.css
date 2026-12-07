@@ -407,6 +407,43 @@ section{
 }
 .connect p{color:var(--slate); margin:0;}
 
+/* ---------- career table ---------- */
+.career-table{
+  width:100%;
+  margin-top:22px;
+  border-collapse:collapse;
+  font-size:14px;
+}
+.career-table caption{
+  text-align:left;
+  font-family:"IBM Plex Mono", monospace;
+  font-size:12.5px;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--slate-soft);
+  padding-bottom:8px;
+}
+.career-table th,
+.career-table td{
+  text-align:left;
+  padding:8px 12px 8px 0;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+.career-table th{
+  font-family:"IBM Plex Mono", monospace;
+  font-size:12px;
+  font-weight:500;
+  color:var(--slate-soft);
+}
+.career-table td:first-child{
+  font-family:"IBM Plex Mono", monospace;
+  font-size:12.5px;
+  color:var(--accent-ink);
+  white-space:nowrap;
+}
+.career-table td:last-child{color:var(--slate);}
+
 /* ---------- contact form ---------- */
 .contact-form{
   display:grid;
