@@ -448,3 +448,4 @@ footer{
 .eyebrow.no-gap{margin-bottom:0;}
 .eyebrow.spaced{margin-top:48px;}
 footer .wrap{display:flex; justify-content:space-between; width:100%;}
+h2.eyebrow{font-weight:400;}
