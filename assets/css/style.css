@@ -407,6 +407,40 @@ section{
 }
 .connect p{color:var(--slate); margin:0;}
 
+/* ---------- contact form ---------- */
+.contact-form{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px 24px;
+  margin-top:36px;
+}
+.field{display:flex; flex-direction:column; gap:6px; min-width:0;}
+.field-wide{grid-column:1 / -1;}
+.field label{
+  font-family:"IBM Plex Mono", monospace;
+  font-size:12.5px;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--slate-soft);
+}
+.field input,
+.field textarea{
+  font:inherit;
+  color:var(--ink);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:10px 12px;
+}
+.field textarea{resize:vertical;}
+.field input:focus,
+.field textarea:focus{outline:2px solid var(--accent); outline-offset:1px;}
+.field [aria-invalid="true"]{border-color:#c0392b;}
+.field-error{min-height:1.2em; margin:0; font-size:13px; color:#c0392b;}
+.form-actions{display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+.form-actions .btn{cursor:pointer;}
+.form-status{margin:0; color:var(--accent-ink);}
+
 footer{
   padding:30px 0 48px;
   font-family:"IBM Plex Mono", monospace;
@@ -425,6 +459,7 @@ footer{
   .cert-grid{grid-template-columns:1fr;}
   .project-card{grid-template-columns:1fr;}
   .project-meta{text-align:left;}
+  .contact-form{grid-template-columns:1fr;}
   #menu-toggle{display:block;}
   .topbar .wrap{position:relative;}
   .topbar nav{

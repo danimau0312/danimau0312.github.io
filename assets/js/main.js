@@ -52,3 +52,52 @@ for (let i = 0; i < navLinks.length; i++) {
     setMenu(false);
   });
 }
+
+// Contact form: checks each field, then opens the visitor's email app with the message filled in.
+const contactForm = document.getElementById("contact-form");
+const contactStatus = document.getElementById("contact-status");
+const contactEmail = "mauriciomedinape7a@gmail.com";
+
+function showFieldError(input, message) {
+  document.getElementById(input.id + "-error").textContent = message;
+  input.setAttribute("aria-invalid", message ? "true" : "false");
+}
+
+function validateContactForm() {
+  const name = contactForm.elements.name;
+  const email = contactForm.elements.email;
+  const message = contactForm.elements.message;
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  showFieldError(name, name.value.trim() === "" ? "Please enter your name." : "");
+  showFieldError(email, emailPattern.test(email.value.trim()) ? "" : "Please enter a valid email address.");
+  showFieldError(message, message.value.trim().length < 10 ? "Please write at least 10 characters." : "");
+
+  const firstInvalid = contactForm.querySelector('[aria-invalid="true"]');
+  if (firstInvalid) {
+    firstInvalid.focus();
+    return false;
+  }
+  return true;
+}
+
+function buildMailto(name, email, message) {
+  const subject = "Message from " + name;
+  const body = message + "\n\n— " + name + " (" + email + ")";
+  return "mailto:" + contactEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+}
+
+contactForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  contactStatus.textContent = "";
+  if (!validateContactForm()) {
+    return;
+  }
+
+  const name = contactForm.elements.name.value.trim();
+  const email = contactForm.elements.email.value.trim();
+  const message = contactForm.elements.message.value.trim();
+  contactStatus.textContent = "Opening your email app… thanks, " + name + "!";
+  window.location.href = buildMailto(name, email, message);
+  contactForm.reset();
+});
